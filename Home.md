@@ -5,7 +5,7 @@ In your project, you may have model objects that you want to validate, before st
 such as .Net from Microsoft, which allows you to validate your models with only some attributes. But nothing like this in Node. So, why not create such library
 and maybe port them to other Javascript frameworks? That's the main purpose of [data-validation](https://github.com/pierrecle/data-validation).
 
-So, now you know the "why", let's see the "how" here, on the [documentation|Documentation] page, or if you like in the source code directly.
+So, now you know the "why", let's see the "how" here, on the [[documentation|Documentation]] page, or if you like in the source code directly.
 
 ## Dev notes
 
