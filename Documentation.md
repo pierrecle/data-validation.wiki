@@ -2,7 +2,7 @@ As said on [the project page](https://github.com/pierrecle/data-validation), dat
 
 ## Install
 
-Just do the classic `npm install data-validation --save` stuff, but if you want to contribute, great, pull requests are always appreciated :wink:
+Just do the classic `npm install stuff-validation --save` stuff, but if you want to contribute, great, pull requests are always appreciated :wink:
 
 ## Contribute
 

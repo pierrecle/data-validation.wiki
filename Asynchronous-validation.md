@@ -1,4 +1,4 @@
-`data-validation` is not shipped with asynchronous rules, but it doesn't mean that you can't do asynchronous validation.
+`stuff-validation` is not shipped with asynchronous rules, but it doesn't mean that you can't do asynchronous validation.
 
 ## Create a rule
 
@@ -24,10 +24,10 @@ Now you have an asynchronous rule, you have to specify to the validator that you
 For single value validation, their is a dedicated function for asynchronous rules.
 
 ```javascript
-var dv = require('data-validation');
-var dataValidator = new dv.Validator();
+var sv = require('stuff-validation');
+var validator = new sv.Validator();
 
-dataValidator.isValueAsyncValid(42, new CustomAsyncRule());
+validator.isValueAsyncValid(42, new CustomAsyncRule());
 ```
 
 ### Single value validation
@@ -38,10 +38,7 @@ at the first rejected promise. So, if you have synchronous and asynchronous rule
 Asynchronous rules are the third parameter of `validateValue`:
 
 ```javascript
-var dv = require('data-validation');
-var dataValidator = new dv.Validator();
-
-dataValidator.validateValue(42, ['required'], [new CustomAsyncRule()]);
+validator.validateValue(42, ['required'], [new CustomAsyncRule()]);
 ```
 
 ### Object validation
@@ -63,7 +60,7 @@ function MyModelAsyncRules() {
   this.value1 = [new CustomAsyncRule()];
 }
 
-dataValidator.validateObject(new MyModel(), { rules: new MyModelRules(), asyncRules: new MyModelAsyncRules() }).then(function() {
+validator.validateObject(new MyModel(), { rules: new MyModelRules(), asyncRules: new MyModelAsyncRules() }).then(function() {
   // do your stuff with the valid value
 }, function(failingValidationRule) {
   throw failingValidationRule.getErrorMessage();
@@ -78,9 +75,5 @@ But you can easily change it to another, such as `BlueBird`.
 The library used must be an ES6 promise compliant library, with at least `Promise.all` (which should fail-first) and constructor ES6 compliant.
 
 ```javascript
-var dv = require('data-validation');
-var bluebird = require('bluebird');
-var dataValidator = new dv.Validator();
-
-dataValidator.setPromiseLibrary(bluebird.Promise);
+validator.setPromiseLibrary(bluebird.Promise);
 ```

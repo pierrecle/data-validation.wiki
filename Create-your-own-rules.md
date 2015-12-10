@@ -41,22 +41,19 @@ class CustomRule  {
 To access your rule by a string in your code, you have to register it in the [`RulesCollection`](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rule.ts):
 
 ```javascript
-var dv = require('data-validation');
-var dataValidator = new dv.Validator();
+var sv = require('stuff-validation');
+var validator = new sv.Validator();
 
-dv.RulesCollection.addRule('customRule', new CustomRule());
+sv.RulesCollection.addRule('customRule', new CustomRule());
 
 // Now you can use it
-dataValidator.isValueValid(0, ['customRule']);
+validator.isValueValid(0, ['customRule']);
 ```
 
 But it's not required, you can also do something like that:
 
 ```javascript
-var dv = require('data-validation');
-var dataValidator = new dv.Validator();
-dataValidator.isValueValid(0, [new CustomRule()]);
-
+validator.isValueValid(0, [new CustomRule()]);
 // Or
-dataValidator.isValueValid(0, [new ValidationRule(new CustomRule())]);
+validator.isValueValid(0, [new ValidationRule(new CustomRule())]);
 ```

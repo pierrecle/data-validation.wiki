@@ -1,8 +1,8 @@
-Before everyhting, require `data-validation`:
+Before everyhting, require `stuff-validation`:
 
 ```javascript
-var dv = require('data-validation');
-var dataValidator = new dv.Validator();
+var sv = require('stuff-validation');
+var validator = new sv.Validator();
 ```
 
 You can find the list of available rules [[here|Available-rules]].
@@ -14,17 +14,17 @@ You can find the list of available rules [[here|Available-rules]].
 If you just want to validate quickly a value according rule, it's quiet easy:
 
 ```javascript
-console.log(dataValidator.isValueValid(undefined)); // failed: ValidationRule with an instance of DefinedOrNotNan as rule
-console.log(dataValidator.isValueValid(null)); // success: null
-console.log(dataValidator.isValueValid(null, ['required'])); // failed: ValidationRule with an instance of Required as rule
+console.log(validator.isValueValid(undefined)); // failed: ValidationRule with an instance of DefinedOrNotNan as rule
+console.log(validator.isValueValid(null)); // success: null
+console.log(validator.isValueValid(null, ['required'])); // failed: ValidationRule with an instance of Required as rule
 ```
 
 ### Need parameters?
 
 ```javascript
-var validationRule = new dv.ValidationRule('greaterThan', {reference: 10, orEqual: true});
-console.log(dataValidator.isValueValid(9, [validationRule])); // failed: validationRule
-console.log(dataValidatorisValueValid(null, [validationRule])); // success because required rule is not set: null
+var validationRule = new sv.ValidationRule('greaterThan', {reference: 10, orEqual: true});
+console.log(validator.isValueValid(9, [validationRule])); // failed: validationRule
+console.log(validator(null, [validationRule])); // success because required rule is not set: null
 ```
 
 ### Need conditionnal rule application?
@@ -33,25 +33,25 @@ console.log(dataValidatorisValueValid(null, [validationRule])); // success becau
 var dateTest = new Date();
 var dateRef = new Date('2001-01-01');
 // Apply the rule if dateRef is before 01/01/2000
-var validationRule = new dv.ValidationRule('lowerThan', {reference: dateRef}, function() {
+var validationRule = new sv.ValidationRule('lowerThan', {reference: dateRef}, function() {
   return dateRef < new Date('2000-01-01');
 });
 
-console.log(dataValidatorisValueValid(dateTest, [validationRule])); // not applied: null
+console.log(validator.isValueValid(dateTest, [validationRule])); // not applied: null
 dateRef.setFullYear(1999);
 
-console.log(dataValidator.isValueValid(dateTest, [validationRule])); // failed: validationRule
+console.log(validator.isValueValid(dateTest, [validationRule])); // failed: validationRule
 dateTest.setFullYear(1994);
 
-console.log(dataValidator.isValueValid(dateTest, [validationRule])); // success: null
+console.log(validator.isValueValid(dateTest, [validationRule])); // success: null
 ```
 
 ### Need multiple rules for a value?
 
 ```javascript
-var validationRule = new dv.ValidationRule('greaterThan', {reference: 10, orEqual: true});
-console.log(dataValidator.isValueValid(null, ['required', validationRule])); // failed: ValidationRule with an instance of Required as rule
-console.log(dataValidator.isValueValid(9, ['required', validationRule])); // failed: validationRule
+var validationRule = new sv.ValidationRule('greaterThan', {reference: 10, orEqual: true});
+console.log(validator.isValueValid(null, ['required', validationRule])); // failed: ValidationRule with an instance of Required as rule
+console.log(validator.isValueValid(9, ['required', validationRule])); // failed: validationRule
 ```
 
 ## Single value validation
@@ -65,8 +65,8 @@ From now, every functions used will return promises.
 So, our previous check can also be written like this:
 
 ```javascript
-var validationRule = new dv.ValidationRule('greaterThan', {reference: 10, orEqual: true});
-dataValidator.validateValue(null, ['required', validationRule]).then(function() {
+var validationRule = new sv.ValidationRule('greaterThan', {reference: 10, orEqual: true});
+validator.validateValue(null, ['required', validationRule]).then(function() {
   // do your stuff with the valid value
 }, function(failingValidationRule) {
   throw failingValidationRule.getErrorMessage();
@@ -84,11 +84,11 @@ function MyModel() {
 };
 
 function MyModelRules() {
-  this.value1 = ['required', new dv.ValidationRule('greaterThan', {reference: 0}))];
+  this.value1 = ['required', new sv.ValidationRule('greaterThan', {reference: 0}))];
   this.value2 = ['required'];
 };
 
-dataValidator.validateObject(new MyModel(), { rules: new MyModelRules() }).then(function() {
+validator.validateObject(new MyModel(), { rules: new MyModelRules() }).then(function() {
   // do your stuff with the valid value
 }, function(failingValidationRule) {
   throw failingValidationRule.getErrorMessage();

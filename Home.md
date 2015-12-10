@@ -1,4 +1,4 @@
-[data-validation](https://github.com/pierrecle/data-validation) is a node module that allows you to validate data according to rules.
+[stuff-validation](https://github.com/pierrecle/data-validation) is a node module that allows you to validate data according to rules.
 
 In your project, you may have model objects that you want to validate, before store them in database for example. Moreover, the validation rules are nearly always 
  the same, if you can parametrize them. Why should we redevelop such painkiller features? Data validation exists from years in other frameworks
