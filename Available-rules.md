@@ -1,0 +1,18 @@
+Here is the list of the available `Rules`. Remember taht you can create your own :)
+
+## Rules
+
+* [DefinedAndNotNan](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rules/DefinedAndNotNan.ts): check if the value is defined and not NaN. See [default test](#Default-test)
+* [Required](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rules/Required.ts): check if the value is not null, empty object, empty array, empty string. See [details about `null` value](#Null)
+* [Equals](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rules/Equals.ts): check if the value equals a reference value.  Also works with `Date` objects and any objects, using the valueOf or toString functions, the comparison **is not based on objects references**.
+* [GreaterThan](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rules/GreaterThan.ts): check if the value is greater (or equal if parametrized) than a reference. Also works with `Date` objects and any objects, using the valueOf or toString functions.
+* [LowerThan](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rules/LowerThan.ts): check if the value is lower (or equal if parametrized) than a reference. Also works with `Date` objects and any objects, using the valueOf or toString functions.
+
+## Default test
+The `Validator` always check if the given value is not `undefined` or `NaN`. So, the rule `DefinedAndNotNan` is automatically added.
+The motivation of this behavior is that `undefined` is value that should not be settable by user/developer (use `null` instead)
+and `NaN` which is by definition an invalid value: a number was expected and not a number was got.
+
+## Null
+If `null` is the value to test and the rules don't contain `Required`, the value will be valid and no validation rule will be called.
+The reason is that if the value is not required, `null` is valid and there is no need to do any test on an "empty value".
