@@ -1,4 +1,4 @@
-Here is the list of the available `Rules`. Remember taht you can create your own :)
+Here is the list of the available `Rules`. Remember that you can create your own :smile:.
 
 ## Rules
 
