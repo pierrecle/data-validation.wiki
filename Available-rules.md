@@ -8,6 +8,10 @@ Here is the list of the available `Rules`. Remember taht you can create your own
 * [GreaterThan](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rules/GreaterThan.ts): check if the value is greater (or equal if parametrized) than a reference. Also works with `Date` objects and any objects, using the valueOf or toString functions.
 * [LowerThan](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rules/LowerThan.ts): check if the value is lower (or equal if parametrized) than a reference. Also works with `Date` objects and any objects, using the valueOf or toString functions.
 
+**Important note:** as said before, the rules are registrer in the `RulesCollection` to easily and quickly use them, just by their name. The naming convention
+taken for the rules is the name of the class, in camel case, starting with a low letter. For example, `Required` rule can be used with the string `required`, `LowerThan`
+by `lowerThan` and so on.
+
 ## Default test
 
 The `Validator` always check if the given value is not `undefined` or `NaN`. So, the rule `DefinedAndNotNan` is automatically added.
