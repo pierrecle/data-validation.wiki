@@ -2,7 +2,7 @@
 
 ## Create a rule
 
-As shown in the chapter about [[ how to create your own rule | Create-your-own-rule ]],
+As shown in the chapter about [[ how to create your own rule | Create-your-own-rules ]],
 you will create a rule but instead of returning a boolean, `isValueValid` has to return a `Promise`.
 
 ```javascript
