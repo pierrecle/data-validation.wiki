@@ -16,4 +16,5 @@ So, now you know the "why", let's see the "how" here, on the [[documentation|Doc
 ### TDD?
 
 Run in a console: `gulp watch` or if your IDE transpiles Typescript files automatically, just run `gulp watch:tests`.
+
 Alternatively, you can use any other way to run tests in you IDE.
