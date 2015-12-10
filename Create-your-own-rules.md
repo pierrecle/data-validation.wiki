@@ -42,9 +42,21 @@ To access your rule by a string in your code, you have to register it in the [`R
 
 ```javascript
 var dv = require('data-validation');
+var dataValidator = new dv.Validator();
 
 dv.RulesCollection.addRule('customRule', new CustomRule());
 
 // Now you can use it
-dv.Validator.isValueValid(0, ['customRule']);
+dataValidator.isValueValid(0, ['customRule']);
+```
+
+But it's not required, you can also do something like that:
+
+```javascript
+var dv = require('data-validation');
+var dataValidator = new dv.Validator();
+dataValidator.isValueValid(0, [new CustomRule()]);
+
+// Or
+dataValidator.isValueValid(0, [new ValidationRule(new CustomRule())]);
 ```
