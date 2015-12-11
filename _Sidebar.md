@@ -1,4 +1,4 @@
-* [Project home](https://github.com/pierrecle/data-validation)
+* [Project home](https://github.com/pierrecle/stuff-validation)
 * [[ Home ]]
 
 ## [[ Documentation ]]

@@ -2,11 +2,11 @@ Here is the list of the available `Rules`. Remember that you can create your own
 
 ## Rules
 
-* [DefinedAndNotNan](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rules/DefinedAndNotNan.ts): check if the value is defined and not NaN. See [default test](#Default-test)
-* [Required](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rules/Required.ts): check if the value is not null, empty object, empty array, empty string. See [details about `null` value](#Null)
-* [Equals](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rules/Equals.ts): check if the value equals a reference value.  Also works with `Date` objects and any objects, using the valueOf or toString functions, the comparison **is not based on objects references**.
-* [GreaterThan](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rules/GreaterThan.ts): check if the value is greater (or equal if parametrized) than a reference. Also works with `Date` objects and any objects, using the valueOf or toString functions.
-* [LowerThan](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rules/LowerThan.ts): check if the value is lower (or equal if parametrized) than a reference. Also works with `Date` objects and any objects, using the valueOf or toString functions.
+* [DefinedAndNotNan](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/DefinedAndNotNan.ts): check if the value is defined and not NaN. See [default test](#Default-test)
+* [Required](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/Required.ts): check if the value is not null, empty object, empty array, empty string. See [details about `null` value](#Null)
+* [Equals](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/Equals.ts): check if the value equals a reference value.  Also works with `Date` objects and any objects, using the valueOf or toString functions, the comparison **is not based on objects references**.
+* [GreaterThan](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/GreaterThan.ts): check if the value is greater (or equal if parametrized) than a reference. Also works with `Date` objects and any objects, using the valueOf or toString functions.
+* [LowerThan](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/LowerThan.ts): check if the value is lower (or equal if parametrized) than a reference. Also works with `Date` objects and any objects, using the valueOf or toString functions.
 
 **Important note:** as said before, the rules are registrer in the `RulesCollection` to easily and quickly use them, just by their name. The naming convention
 taken for the rules is the name of the class, in camel case, starting with a low letter. For example, `Required` rule can be used with the string `required`, `LowerThan`

@@ -1,4 +1,4 @@
-As said on [the project page](https://github.com/pierrecle/data-validation), data-validation is a node module that allows you to validate data according to rules.
+As said on [the project page](https://github.com/pierrecle/stuff-validation), stuff-validation is a node module that allows you to validate data according to rules.
 
 ## Install
 
@@ -6,7 +6,7 @@ Just do the classic `npm install stuff-validation --save` stuff, but if you want
 
 ## Contribute
 
-As said just before, pull request on [develop](https://github.com/pierrecle/data-validation/tree/develop) branch.
+As said just before, pull request on [develop](https://github.com/pierrecle/stuff-validation/tree/develop) branch.
 
 ## API
 

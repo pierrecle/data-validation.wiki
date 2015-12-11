@@ -4,12 +4,12 @@
 
 ### Typescript
 
-Add the [description file](https://github.com/pierrecle/data-validation/tree/master/dist/data-validation.d.ts) in your typings directory.
-Then, create a class which the abstract class [`DataValidation.Rule`](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rule.ts):
+Add the [description file](https://github.com/pierrecle/stuff-validation/tree/master/dist/stuff-validation.d.ts) in your typings directory.
+Then, create a class which the abstract class [`stuffValidation.Rule`](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rule.ts):
 
 ```typescript
-/// <reference path="data-validation.d.ts" />
-class CustomRule extends DataValidation.Rule {
+/// <reference path="stuff-validation.d.ts" />
+class CustomRule extends stuffValidation.Rule {
   isValueValid(value:any):boolean {
     return value === 42;
   }
@@ -38,7 +38,7 @@ class CustomRule  {
 
 ## Register a rule
 
-To access your rule by a string in your code, you have to register it in the [`RulesCollection`](https://github.com/pierrecle/data-validation/tree/master/src/lib/Rule.ts):
+To access your rule by a string in your code, you have to register it in the [`RulesCollection`](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rule.ts):
 
 ```javascript
 var sv = require('stuff-validation');
