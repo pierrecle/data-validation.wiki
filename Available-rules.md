@@ -11,11 +11,11 @@ by `lowerThan` and so on.
 ### DefinedAndNotNan
 * Source: [DefinedAndNotNan.ts](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/DefinedAndNotNan.ts)
 * Description: check if the value is defined and not NaN.
-This rule is always checked, see [the explaination](#Default-test).
+This rule is always checked, see [the explaination](#default-test).
 
 ### Required
 * Source: [Required.ts](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/Required.ts)
-* Description: check if the value is not null, empty object, empty array, empty string. See [details about `null` value](#Null)
+* Description: check if the value is not null, empty object, empty array, empty string. See [details about `null` value](#null)
 * Samples:
 ```javascript
 var isValid = validator.isValueValid(12, ['required']) !== null;
