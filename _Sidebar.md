@@ -6,8 +6,16 @@
 1. [[ How it works ]]
 2. Some examples
   * [[ Basic usage ]]
+    * [Single synchronous value validation](Basic-usage#single-synchronous-value-validation)
+    * [Single value validation](Basic-usage#single-value-validation)
+    * [Object validation](Basic-usage#object-validation)
   * [[ Create your own rules ]]
+    * [Create a rule](Create-yout-own-rules#create-a-rule)
+    * [Register a rule](Create-yout-own-rules#register-a-rule)
   * [[ Asynchronous validation ]]
+    * [Create a rule](Asynchronous-validation#create-a-rule)
+    * [Use asynchronous rules](Asynchronous-validation#use-asynchronous-rules)
+    * [Change the promise library](Asynchronous-validation#change-the-promise-library)
 3. [[ Available rules ]]
   * [Naming convention](Available-rules#naming-convention)
   * [Rules](Available-rules#rules)
