@@ -15,7 +15,7 @@ This rule is always checked, see [the explaination](#default-test).
 
 ### Required
 * Source: [Required.ts](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/Required.ts)
-* Description: check if the value is not null, empty object, empty array, empty string. See [details about `null` value](#null)
+* Description: check if the value is not null, empty object, empty array, empty string. See [details about `null` value](#null).
 * Samples:
 ```javascript
 var isValid = validator.isValueValid(12, ['required']) !== null;
