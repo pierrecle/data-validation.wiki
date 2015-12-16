@@ -10,8 +10,8 @@
     * [Single value validation](Basic-usage#single-value-validation)
     * [Object validation](Basic-usage#object-validation)
   * [[ Create your own rules ]]
-    * [Create a rule](Create-yout-own-rules#create-a-rule)
-    * [Register a rule](Create-yout-own-rules#register-a-rule)
+    * [Create a rule](Create-your-own-rules#create-a-rule)
+    * [Register a rule](Create-your-own-rules#register-a-rule)
   * [[ Asynchronous validation ]]
     * [Create a rule](Asynchronous-validation#create-a-rule)
     * [Use asynchronous rules](Asynchronous-validation#use-asynchronous-rules)
