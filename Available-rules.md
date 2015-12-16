@@ -30,17 +30,17 @@ console.log(isValid); // false
 * Parameters: `any`
 * Samples:
 ```javascript
-var isValid = validator.isValueValid('abc', new sf.ValidationRule('is', 'abc')) !== null;
+var isValid = validator.isValueValid('abc', new sv.ValidationRule('is', 'abc')) !== null;
 console.log(isValid); // true
 
-isValid = validator.isValueValid(2, new sf.ValidationRule('is', 3)) !== null;
+isValid = validator.isValueValid(2, new sv.ValidationRule('is', 3)) !== null;
 console.log(isValid); // false
 
 var date = new Date('2015-01-01');
-isValid = validator.isValueValid(date, new sf.ValidationRule('is', new Date('2015-01-01'))) !== null;
+isValid = validator.isValueValid(date, new sv.ValidationRule('is', new Date('2015-01-01'))) !== null;
 console.log(isValid); // false
 
-isValid = validator.isValueValid(date, new sf.ValidationRule('is', date)) !== null;
+isValid = validator.isValueValid(date, new sv.ValidationRule('is', date)) !== null;
 console.log(isValid); // true
 ```
 
@@ -50,19 +50,19 @@ console.log(isValid); // true
 * Parameters: `any`
 * Samples:
 ```javascript
-var isValid = validator.isValueValid('abc', new sf.ValidationRule('equals', 'abc')) !== null;
+var isValid = validator.isValueValid('abc', new sv.ValidationRule('equals', 'abc')) !== null;
 console.log(isValid); // true
 
 var date = new Date('2015-01-01');
-isValid = validator.isValueValid(date, new sf.ValidationRule('equals', new Date('2015-01-01'))) !== null;
+isValid = validator.isValueValid(date, new sv.ValidationRule('equals', new Date('2015-01-01'))) !== null;
 console.log(isValid); // true
 
 var obj1 = { toString: function() { return "abc"; } }
 var obj2 = { valueOf: function() { return "abc"; } }
-isValid = validator.isValueValid(obj1, new sf.ValidationRule('equals', obj2)) !== null;
+isValid = validator.isValueValid(obj1, new sv.ValidationRule('equals', obj2)) !== null;
 console.log(isValid); // true
 
-isValid = validator.isValueValid(2, new sf.ValidationRule('equals', 3)) !== null;
+isValid = validator.isValueValid(2, new sv.ValidationRule('equals', 3)) !== null;
 console.log(isValid); // false
 ```
 
@@ -72,18 +72,18 @@ console.log(isValid); // false
 * Parameters: [IArithmeticComparisonParameters](https://github.com/pierrecle/stuff-validation/blob/master/src/lib/RuleParameters/IArithmeticComparisonParameters.ts), {`reference:any`, `orEqual:?boolean`}
 * Samples:
 ```javascript
-var isValid = validator.isValueValid(2, new sf.ValidationRule('greaterThan', {reference: 1})) !== null;
+var isValid = validator.isValueValid(2, new sv.ValidationRule('greaterThan', {reference: 1})) !== null;
 console.log(isValid); // true
 
-var isValid = validator.isValueValid(1, new sf.ValidationRule('greaterThan', {reference: 1, orEqual: true})) !== null;
+var isValid = validator.isValueValid(1, new sv.ValidationRule('greaterThan', {reference: 1, orEqual: true})) !== null;
 console.log(isValid); // true
 
-isValid = validator.isValueValid(new Date('2015-01-02'), new sf.ValidationRule('greaterThan', {reference: new Date('2015-01-01')})) !== null;
+isValid = validator.isValueValid(new Date('2015-01-02'), new sv.ValidationRule('greaterThan', {reference: new Date('2015-01-01')})) !== null;
 console.log(isValid); // true
 
 var obj1 = { valueOf: function() { return 1; } }
 var obj2 = { valueOf: function() { return 3; } }
-isValid = validator.isValueValid(obj1, new sf.ValidationRule('greaterThan', obj2)) !== null;
+isValid = validator.isValueValid(obj1, new sv.ValidationRule('greaterThan', obj2)) !== null;
 console.log(isValid); // false
 ```
 
@@ -93,18 +93,18 @@ console.log(isValid); // false
 * Parameters: [IArithmeticComparisonParameters](https://github.com/pierrecle/stuff-validation/blob/master/src/lib/RuleParameters/IArithmeticComparisonParameters.ts), {`reference:any`, `orEqual:?boolean`}
 * Samples:
 ```javascript
-var isValid = validator.isValueValid(2, new sf.ValidationRule('lowerThan', {reference: 3})) !== null;
+var isValid = validator.isValueValid(2, new sv.ValidationRule('lowerThan', {reference: 3})) !== null;
 console.log(isValid); // true
 
-var isValid = validator.isValueValid(1, new sf.ValidationRule('lowerThan', {reference: 1, orEqual: true})) !== null;
+var isValid = validator.isValueValid(1, new sv.ValidationRule('lowerThan', {reference: 1, orEqual: true})) !== null;
 console.log(isValid); // true
 
-isValid = validator.isValueValid(new Date('2015-01-02'), new sf.ValidationRule('lowerThan', {reference: new Date('2015-01-03')})) !== null;
+isValid = validator.isValueValid(new Date('2015-01-02'), new sv.ValidationRule('lowerThan', {reference: new Date('2015-01-03')})) !== null;
 console.log(isValid); // true
 
 var obj1 = { valueOf: function() { return 3; } }
 var obj2 = { valueOf: function() { return 2; } }
-isValid = validator.isValueValid(obj1, new sf.ValidationRule('lowerThan', obj2)) !== null;
+isValid = validator.isValueValid(obj1, new sv.ValidationRule('lowerThan', obj2)) !== null;
 console.log(isValid); // false
 ```
 
@@ -114,15 +114,15 @@ console.log(isValid); // false
 * Parameters: [IRangeParameters](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/RuleParameters/IRangeParameters.ts), {`min:any`, `max:any`}
 * Samples:
 ```javascript
-var isValid = validator.isValueValid(2, new sf.ValidationRule('range', {min: 1, max: 2})) !== null;
+var isValid = validator.isValueValid(2, new sv.ValidationRule('range', {min: 1, max: 2})) !== null;
 console.log(isValid); // true
 
-isValid = validator.isValueValid(new Date('2015-01-02'), new sf.ValidationRule('range', {min: new Date('2015-01-01'), max: new Date('2015-01-03')})) !== null;
+isValid = validator.isValueValid(new Date('2015-01-02'), new sv.ValidationRule('range', {min: new Date('2015-01-01'), max: new Date('2015-01-03')})) !== null;
 console.log(isValid); // true
 
 var obj1 = { valueOf: function() { return -1; } }
 var obj2 = { valueOf: function() { return 0; } }
-isValid = validator.isValueValid({ valueOf: function() { return 1; } }, new sf.ValidationRule('range', {min: obj1, max: obj2})) !== null;
+isValid = validator.isValueValid({ valueOf: function() { return 1; } }, new sv.ValidationRule('range', {min: obj1, max: obj2})) !== null;
 console.log(isValid); // false
 ```
 
@@ -132,10 +132,10 @@ console.log(isValid); // false
 * Parameters: `RegExp`
 * Samples:
 ```javascript
-var isValid = validator.isValueValid(2, new sf.ValidationRule('pattern', /^\d+$/)) !== null;
+var isValid = validator.isValueValid(2, new sv.ValidationRule('pattern', /^\d+$/)) !== null;
 console.log(isValid); // true
 
-isValid = validator.isValueValid({ toString: function() { return "foo"; } }, new sf.ValidationRule('pattern', /f[o]{0,2}/)) !== null;
+isValid = validator.isValueValid({ toString: function() { return "foo"; } }, new sv.ValidationRule('pattern', /f[o]{0,2}/)) !== null;
 console.log(isValid); // true
 ```
 
@@ -145,13 +145,13 @@ console.log(isValid); // true
 * Parameters: [ILengthParameters](https://github.com/pierrecle/stuff-validation/blob/master/src/lib/RuleParameters/ILengthParameters.ts), {`min?:number`, `max?:number`, `equals?:number`}
 * Samples:
 ```javascript
-var isValid = validator.isValueValid(2, new sf.ValidationRule('length', {equals: 1)) !== null;
+var isValid = validator.isValueValid(2, new sv.ValidationRule('length', {equals: 1)) !== null;
 console.log(isValid); // true
 
-isValid = validator.isValueValid({ toString: function() { return "foo"; } }, new sf.ValidationRule('length', {min: 1, max: 4})) !== null;
+isValid = validator.isValueValid({ toString: function() { return "foo"; } }, new sv.ValidationRule('length', {min: 1, max: 4})) !== null;
 console.log(isValid); // true
 
-isValid = validator.isValueValid([1,2,3], new sf.ValidationRule('length', {min: 1, max: 4})) !== null;
+isValid = validator.isValueValid([1,2,3], new sv.ValidationRule('length', {min: 1, max: 4})) !== null;
 console.log(isValid); // true
 ```
 
