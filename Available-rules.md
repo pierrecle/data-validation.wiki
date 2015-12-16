@@ -16,7 +16,6 @@ This rule is always checked, see [the explaination](#default-test).
 ### Required
 * Source: [Required.ts](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/Required.ts)
 * Description: check if the value is not null, empty object, empty array, empty string. See [details about `null` value](#null).
-* Samples:
 ```javascript
 var isValid = validator.isValueValid(12, ['required']) !== null;
 console.log(isValid); // true
@@ -28,7 +27,6 @@ console.log(isValid); // false
 * Source: [Is.ts](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/Is.ts)
 * Description: check if the value is a reference value. It compares references for object objects.
 * Parameters: `any`
-* Samples:
 ```javascript
 var isValid = validator.isValueValid('abc', new sv.ValidationRule('is', 'abc')) !== null;
 console.log(isValid); // true
@@ -48,7 +46,6 @@ console.log(isValid); // true
 * Source: [Equals.ts](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/Equals.ts)
 * Description: check if the value equals a reference value. Also works with `Date` objects and any objects, using the valueOf or toString functions, the comparison **is not based on objects references**.
 * Parameters: `any`
-* Samples:
 ```javascript
 var isValid = validator.isValueValid('abc', new sv.ValidationRule('equals', 'abc')) !== null;
 console.log(isValid); // true
@@ -70,7 +67,6 @@ console.log(isValid); // false
 * Source: [GreaterThan.ts](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/GreaterThan.ts)
 * Description: check if the value is greater (or equal if parametrized) than a reference. Also works with `Date` objects and any objects, using the valueOf or toString functions.
 * Parameters: [IArithmeticComparisonParameters](https://github.com/pierrecle/stuff-validation/blob/master/src/lib/RuleParameters/IArithmeticComparisonParameters.ts), {`reference:any`, `orEqual:?boolean`}
-* Samples:
 ```javascript
 var isValid = validator.isValueValid(2, new sv.ValidationRule('greaterThan', {reference: 1})) !== null;
 console.log(isValid); // true
@@ -91,7 +87,6 @@ console.log(isValid); // false
 * Source: [LowerThan.ts](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/LowerThan.ts)
 * Description: check if the value is lower (or equal if parametrized) than a reference. Also works with `Date` objects and any objects, using the valueOf or toString functions.
 * Parameters: [IArithmeticComparisonParameters](https://github.com/pierrecle/stuff-validation/blob/master/src/lib/RuleParameters/IArithmeticComparisonParameters.ts), {`reference:any`, `orEqual:?boolean`}
-* Samples:
 ```javascript
 var isValid = validator.isValueValid(2, new sv.ValidationRule('lowerThan', {reference: 3})) !== null;
 console.log(isValid); // true
@@ -112,7 +107,6 @@ console.log(isValid); // false
 * Source: [Range.ts](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/Range.ts)
 * Description: check if the value is the given range.
 * Parameters: [IRangeParameters](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/RuleParameters/IRangeParameters.ts), {`min:any`, `max:any`}
-* Samples:
 ```javascript
 var isValid = validator.isValueValid(2, new sv.ValidationRule('range', {min: 1, max: 2})) !== null;
 console.log(isValid); // true
@@ -130,7 +124,6 @@ console.log(isValid); // false
 * Source: [Pattern.ts](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/Pattern.ts)
 * Description: check if the value match the reference `RegExp`. It uses `toString` function of objects.
 * Parameters: `RegExp`
-* Samples:
 ```javascript
 var isValid = validator.isValueValid(2, new sv.ValidationRule('pattern', /^\d+$/)) !== null;
 console.log(isValid); // true
@@ -143,7 +136,6 @@ console.log(isValid); // true
 * Source: [Length.ts](https://github.com/pierrecle/stuff-validation/tree/master/src/lib/Rules/Length.ts)
 * Description: check if the length of value is `greater or equal`, `lower or equal` or `equals` the given length.
 * Parameters: [ILengthParameters](https://github.com/pierrecle/stuff-validation/blob/master/src/lib/RuleParameters/ILengthParameters.ts), {`min?:number`, `max?:number`, `equals?:number`}
-* Samples:
 ```javascript
 var isValid = validator.isValueValid(2, new sv.ValidationRule('length', {equals: 1)) !== null;
 console.log(isValid); // true
